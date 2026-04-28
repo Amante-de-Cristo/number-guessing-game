@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Great Number Quest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="light-theme">
+    <div id="game-container">
+        <!-- Home Screen -->
+        <section id="home-screen" class="screen fade-in">
+            <h1 class="game-title">The Great <br><span class="highlight">Number Quest</span></h1>
+            
+            <div class="level-selection">
+                <button class="btn btn-level btn-3d" data-level="easy">
+                    <span class="btn-text">Easy</span>
+                    <span class="btn-sub">∞ ❤️</span>
+                </button>
+                <button class="btn btn-level btn-3d" data-level="intermediate">
+                    <span class="btn-text">Intermediate</span>
+                    <span class="btn-sub">10 ❤️</span>
+                </button>
+                <button class="btn btn-level btn-3d" data-level="hard">
+                    <span class="btn-text">Hard</span>
+                    <span class="btn-sub">7 ❤️</span>
+                </button>
+                <button class="btn btn-level btn-3d" data-level="boss">
+                    <span class="btn-text">Boss</span>
+                    <span class="btn-sub">5 ❤️</span>
+                </button>
+            </div>
+
+            <div class="main-actions">
+                <button id="settings-btn-home" class="btn btn-secondary btn-3d">Settings</button>
+            </div>
+
+            <footer class="home-footer">
+                <p>Made by <a href="https://github.com/Amante-de-Cristo" target="_blank" rel="noopener noreferrer">Amante de Cristo</a></p>
+            </footer>
+        </section>
+
+        <!-- Play Screen -->
+        <section id="play-screen" class="screen hidden fade-in">
+            <div class="play-header">
+                <button id="pause-btn" class="btn-icon" aria-label="Pause">⏸️</button>
+                <div id="heart-display" class="heart-container"></div>
+                <button id="settings-btn-play" class="btn-icon" aria-label="Settings">⚙️</button>
+            </div>
+
+            <div class="game-area">
+                <p class="instruction">I'm thinking of a number between <span class="range">1 and 100</span>.</p>
+                <div class="input-wrapper">
+                    <div class="glass-input-container">
+                        <input type="number" id="guess-input" placeholder="?" min="1" max="100">
+                    </div>
+                    <button id="guess-btn" class="btn btn-primary btn-grow btn-3d">CHECK GUESS</button>
+                </div>
+                <div id="feedback" class="feedback-message"></div>
+            </div>
+        </section>
+
+        <!-- Overlays -->
+        
+        <!-- Pause Menu -->
+        <div id="pause-menu" class="overlay hidden">
+            <div class="menu-card glass">
+                <h2>Game Paused</h2>
+                <div class="menu-options">
+                    <button id="resume-btn" class="btn btn-primary btn-3d">Resume</button>
+                    <button id="quit-btn" class="btn btn-secondary btn-3d">Exit to Home</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="settings-screen" class="overlay hidden">
+            <div class="menu-card glass">
+                <h2>Settings</h2>
+                <div class="setting-item">
+                    <span>Music</span>
+                    <label class="switch">
+                        <input type="checkbox" id="music-toggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <span>Sound Effects</span>
+                    <label class="switch">
+                        <input type="checkbox" id="sfx-toggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <button id="close-settings-btn" class="btn btn-primary btn-3d">Done</button>
+            </div>
+        </div>
+
+        <!-- Result Screen Overlay (Game Over / Success) -->
+        <div id="result-screen" class="overlay hidden">
+            <div class="menu-card result-card">
+                <div id="skull-container" class="hidden">💀</div>
+                <h2 id="result-title">Victory!</h2>
+                <p id="result-message"></p>
+                <div class="menu-options result-options">
+                    <button id="play-again-btn" class="btn btn-primary btn-3d">Play Again</button>
+                    <button id="result-home-btn" class="btn btn-secondary btn-3d">Back to Home</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+</body>
+</html>
